@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <!-- Mannaia stilizzata geometrica -->
+  <g transform="translate(135, 40)">
+    <!-- Lama -->
+    <path d="M0 30 Q0 0 30 0 L100 0 Q130 0 130 30 L130 80 Q130 120 90 120 L60 120 L60 170 L50 170 L50 120 L30 120 Q0 120 0 80 Z" fill="#1A1A1A"/>
+    <!-- Riflesso sulla lama -->
+    <path d="M20 15 L100 15 Q115 15 115 30 L115 75 Q115 105 85 105 L65 105 L65 110 L55 110 L55 105 L35 105 Q20 105 20 75 Z" fill="#2A2A2A" opacity="0.5"/>
+    <!-- Manico -->
+    <rect x="48" y="120" width="14" height="60" rx="3" fill="#1B5E20"/>
+    <!-- Rivetti -->
+    <circle cx="55" cy="135" r="3" fill="#C8A96E"/>
+    <circle cx="55" cy="155" r="3" fill="#C8A96E"/>
+    <circle cx="55" cy="165" r="3" fill="#C8A96E"/>
+  </g>
+
+  <!-- DI GREGORIO - Bold -->
+  <text x="200" y="310" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="42" fill="#1A1A1A" font-weight="800" letter-spacing="2">DI GREGORIO</text>
+
+  <!-- macelleria - Light -->
+  <text x="200" y="345" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#1A1A1A" font-weight="300" letter-spacing="6">MACELLERIA</text>
+
+  <!-- Linea verde accento -->
+  <rect x="80" y="365" width="240" height="3" rx="1.5" fill="#1B5E20"/>
+
+  <!-- dal 1970 · palermo -->
+  <text x="200" y="400" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#666666" font-weight="400" letter-spacing="4">DAL 1970 · PALERMO</text>
+</svg>

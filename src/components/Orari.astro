@@ -1,0 +1,31 @@
+---
+import { orari, siteConfig } from '../data/site';
+---
+
+<section class="mx-4 sm:mx-6 lg:mx-auto max-w-7xl mb-4">
+  <div class="rounded-bento-lg p-8 sm:p-10 lg:p-12" style="background: linear-gradient(145deg, #031F09 0%, #052E0F 50%, #0A3A15 100%);">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <div>
+        <span class="inline-block text-xs font-semibold tracking-widest uppercase text-verde-300 mb-4">Orari di Apertura</span>
+        <h3 class="font-serif text-3xl sm:text-4xl text-white mb-2">Quando trovarci</h3>
+        <p class="text-white/50 text-sm">Vi aspettiamo in {siteConfig.address.street}, {siteConfig.address.city}</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center">
+          <p class="text-white/60 text-xs uppercase tracking-wider mb-2">{orari.giorni}</p>
+          <p class="text-white font-serif text-xl">Mattina</p>
+          <p class="text-white/80 text-lg font-medium mt-1">{orari.mattina.apertura} &ndash; {orari.mattina.chiusura}</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center">
+          <p class="text-white/60 text-xs uppercase tracking-wider mb-2">{orari.giorni}</p>
+          <p class="text-white font-serif text-xl">Pomeriggio</p>
+          <p class="text-white/80 text-lg font-medium mt-1">{orari.pomeriggio.apertura} &ndash; {orari.pomeriggio.chiusura}</p>
+        </div>
+      </div>
+    </div>
+    <div class="mt-6 pt-6 border-t border-white/10 flex items-center gap-3">
+      <span class="w-2 h-2 bg-rosso-400 rounded-full animate-pulse"></span>
+      <p class="text-white/50 text-sm">{orari.chiusura} &middot; {orari.note}</p>
+    </div>
+  </div>
+</section>

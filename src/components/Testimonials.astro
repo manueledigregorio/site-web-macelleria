@@ -1,0 +1,62 @@
+---
+import { testimonials } from '../data/site';
+
+const starSvg = '<svg class="w-4 h-4 text-oro" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>';
+---
+
+<section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="text-center mb-10 sm:mb-14">
+    <span class="inline-block text-xs font-semibold tracking-widest uppercase text-verde-500 bg-verde-50 px-4 py-1.5 rounded-full mb-4">Testimonianze</span>
+    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-carbone">Cosa dicono i clienti</h2>
+    <div class="w-12 h-0.5 bg-oro mx-auto mt-4"></div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+    {testimonials.map((t) => {
+      const isDark = t.variant === 'dark';
+
+      return (
+        <div
+          data-animate
+          class:list={[
+            'bento-card rounded-bento-lg p-6 sm:p-8',
+            !isDark && 'bg-white border border-cream-dark/80',
+          ]}
+          style={isDark ? 'background: linear-gradient(145deg, #3F4D34 0%, #556647 100%);' : undefined}
+        >
+          {/* Stars */}
+          <div class="flex items-center gap-1 mb-4" set:html={Array(5).fill(starSvg).join('')} />
+
+          <p class:list={[
+            'text-sm leading-relaxed mb-6',
+            isDark ? 'text-white/80' : 'text-carbone/70',
+          ]}>&ldquo;{t.testo}&rdquo;</p>
+
+          <div class="flex items-center gap-3">
+            <div class:list={[
+              'w-9 h-9 rounded-full flex items-center justify-center',
+              isDark ? 'bg-white/15'
+              : t.colore === 'verde' ? 'bg-verde-50'
+              : 'bg-rosso-50',
+            ]}>
+              <span class:list={[
+                'font-semibold text-sm',
+                isDark ? 'text-white'
+                : t.colore === 'verde' ? 'text-verde-500'
+                : 'text-rosso-500',
+              ]}>{t.iniziali}</span>
+            </div>
+            <div>
+              <p class:list={['text-sm font-semibold', isDark ? 'text-white' : 'text-carbone']}>
+                {t.nome}
+              </p>
+              <p class:list={['text-xs', isDark ? 'text-white/60' : 'text-carbone/55']}>
+                Cliente dal {t.clienteDal}
+              </p>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>

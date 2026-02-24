@@ -1,0 +1,25 @@
+---
+const items = [
+  'Carni Fresche',
+  'Gastronomia',
+  'Salumi Artigianali',
+  'Formaggi Siciliani',
+  'Piatti Pronti',
+  'Tradizione dal 1970',
+];
+---
+
+<section class="py-6 sm:py-8 overflow-hidden border-y border-cream-dark/50" aria-hidden="true">
+  <div class="marquee-track flex items-center gap-8 whitespace-nowrap w-max">
+    {/* Double the items for seamless loop */}
+    {[...items, ...items].map((item, i) => (
+      <>
+        <span class="text-carbone/15 font-serif text-2xl">{item}</span>
+        <span class:list={[
+          'text-lg',
+          i % 2 === 0 ? 'text-rosso-300' : 'text-verde-300',
+        ]}>&bull;</span>
+      </>
+    ))}
+  </div>
+</section>

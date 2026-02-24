@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const concepts = [
+  {
+    id: 'a',
+    title: 'Concept A — Classico Elegante',
+    desc: 'Scudo araldico con monogramma DG. Font serif elegante. Toni verde scuro + oro. Sensazione: macelleria storica di prestigio.',
+    file: '/logos/concept-a-classico.svg',
+    colors: ['#1B5E20', '#C8A96E', '#0A3A15'],
+  },
+  {
+    id: 'b',
+    title: 'Concept B — Moderno Minimal',
+    desc: 'Mannaia stilizzata geometrica. Sans-serif bold. Bianco/nero con accento verde. Sensazione: contemporanea e professionale.',
+    file: '/logos/concept-b-moderno.svg',
+    colors: ['#1A1A1A', '#1B5E20', '#666666'],
+  },
+  {
+    id: 'c',
+    title: 'Concept C — Rustico Artigianale',
+    desc: 'Sigillo circolare con toro stilizzato. Testo curvo. Toni bordeaux e crema. Sensazione: artigianale e autentico.',
+    file: '/logos/concept-c-rustico.svg',
+    colors: ['#7A1A17', '#9A2420', '#FBF7F0'],
+  },
+  {
+    id: 'd',
+    title: 'Concept D — Tipografico Premium',
+    desc: 'La tipografia E\' il logo. "Di Gregorio" in serif display elegante. La D diventa icona compatta. Colori: verde bosco, salvia, oro.',
+    file: '/logos/concept-d-tipografico.svg',
+    colors: ['#14532D', '#556647', '#C8A96E'],
+  },
+];
+---
+
+<Layout title="Logo Concepts — Macelleria Di Gregorio">
+  <div class="min-h-screen bg-gray-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <p class="text-sm font-semibold text-verde-500 uppercase tracking-widest mb-2">Brand Design</p>
+        <h1 class="font-serif text-4xl sm:text-5xl text-carbone mb-4">Logo Concepts</h1>
+        <p class="text-carbone/60 text-lg">Macelleria Di Gregorio — 4 proposte creative</p>
+      </div>
+
+      <!-- Grid dei concept -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {concepts.map((c) => (
+          <div class="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden">
+            <!-- Logo su sfondo chiaro -->
+            <div class="bg-white p-8 flex items-center justify-center" style="min-height: 380px;">
+              <img src={c.file} alt={c.title} class="max-h-[320px] w-auto" />
+            </div>
+
+            <!-- Logo su sfondo scuro -->
+            <div class="bg-carbone p-8 flex items-center justify-center" style="min-height: 200px;">
+              <img src={c.file} alt={`${c.title} su sfondo scuro`} class="max-h-[160px] w-auto brightness-0 invert opacity-90" />
+            </div>
+
+            <!-- Info -->
+            <div class="p-6 border-t border-gray-100">
+              <h2 class="font-serif text-xl text-carbone mb-2">{c.title}</h2>
+              <p class="text-carbone/60 text-sm leading-relaxed mb-4">{c.desc}</p>
+
+              <!-- Palette colori -->
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-carbone/40 font-medium mr-2">Palette:</span>
+                {c.colors.map((col) => (
+                  <div class="flex items-center gap-1">
+                    <div class="w-6 h-6 rounded-full border border-gray-200" style={`background-color: ${col};`}></div>
+                    <span class="text-[10px] text-carbone/40 font-mono">{col}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Footer note -->
+      <div class="text-center mt-16">
+        <p class="text-carbone/40 text-sm">Tutti i concept sono personalizzabili. Scegli la direzione e la perfezioneremo insieme.</p>
+      </div>
+    </div>
+  </div>
+</Layout>

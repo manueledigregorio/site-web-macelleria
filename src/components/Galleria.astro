@@ -1,0 +1,66 @@
+---
+const galleryItems = [
+  { label: 'Il nostro negozio', desc: 'Il nuovo look di Macelleria Greco in Via Villagrazia', span: 'col-span-2 row-span-2', badge: true, image: '/logos/interno.webp' },
+  { label: 'Carni fresche', span: '', image: '/logos/carne-fresca.jpeg' },
+  { label: 'Salumi artigianali', span: '', image: '/logos/salumeria.jpg' },
+  { label: 'Gastronomia', span: '', variant: 'rosso' as const, image: '/logos/gastronomia.jpg' },
+  { label: 'Formaggi siciliani', span: '', image: '/logos/formaggi.jpg' },
+];
+---
+
+<section id="galleria" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="text-center mb-10 sm:mb-14">
+    <span class="inline-block text-xs font-semibold tracking-widest uppercase text-verde-500 bg-verde-50 px-4 py-1.5 rounded-full mb-4">Galleria</span>
+    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-carbone">Il nostro mondo</h2>
+    <div class="w-12 h-0.5 bg-oro mx-auto mt-4"></div>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 auto-rows-[180px] sm:auto-rows-[220px]">
+    {galleryItems.map((item) => (
+      <div
+        data-animate
+        class:list={[
+          'bento-card rounded-bento-lg overflow-hidden relative group cursor-pointer',
+          item.span,
+          item.variant === 'rosso' ? '' : 'img-placeholder',
+        ]}
+        style={item.variant === 'rosso' ? 'background: linear-gradient(135deg, #B7302A 0%, #D04439 100%);' : undefined}
+      >
+        {item.variant !== 'rosso' && (
+          <div class="absolute inset-0 bg-gradient-to-t from-carbone/50 via-carbone/10 to-transparent"></div>
+        )}
+
+        {item.badge ? (
+          <>
+            {item.image && <img src={item.image} alt={item.label} class="absolute inset-0 w-full h-full object-cover" />}
+            {!item.image && <svg class="w-14 h-14 text-carbone/10" fill="currentColor" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>}
+            <div class="absolute bottom-4 left-4 right-4 z-10">
+              <span class="bg-verde-500 text-white text-[10px] font-bold tracking-wider uppercase px-3 py-1 rounded-full">{item.label}</span>
+              <p class="text-white text-sm mt-2 font-medium">{item.desc}</p>
+            </div>
+          </>
+        ) : item.variant === 'rosso' ? (
+          <>
+            {item.image && <img src={item.image} alt={item.label} class="absolute inset-0 w-full h-full object-cover opacity-60" />}
+            {!item.image && (
+              <div class="absolute inset-0 flex items-center justify-center">
+                <svg class="w-10 h-10 text-white/20" fill="currentColor" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+            )}
+            <div class="absolute bottom-3 left-3 z-10">
+              <span class="text-white text-xs font-medium">{item.label}</span>
+            </div>
+          </>
+        ) : (
+          <>
+            {item.image && <img src={item.image} alt={item.label} class="absolute inset-0 w-full h-full object-cover" />}
+            {!item.image && <svg class="w-10 h-10 text-carbone/10" fill="currentColor" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>}
+            <div class="absolute bottom-3 left-3 z-10">
+              <span class="text-white text-xs font-medium">{item.label}</span>
+            </div>
+          </>
+        )}
+      </div>
+    ))}
+  </div>
+</section>

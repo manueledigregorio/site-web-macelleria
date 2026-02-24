@@ -1,0 +1,95 @@
+---
+import { menuItems } from '../data/site';
+---
+
+<section id="menu" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
+    <!-- Left: Intro Card -->
+    <div class="md:col-span-4 bento-card rounded-bento-lg p-8 sm:p-10 relative overflow-hidden flex flex-col justify-between" style="background: linear-gradient(145deg, #B7302A 0%, #9A2420 100%);">
+      <div class="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full blur-3xl"></div>
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full mb-6">
+          <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+          <span class="text-white/90 text-[10px] font-bold tracking-wider uppercase">Novit&agrave; 2026</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-white mb-4 leading-tight">Menu<br />Gastronomia</h2>
+        <p class="text-white/70 text-sm leading-relaxed">I sapori della tradizione siciliana, preparati ogni giorno con ingredienti freschi. Piatti pronti da portare a casa o gustare al momento.</p>
+      </div>
+      <div class="relative z-10 mt-8">
+        <p class="text-white/60 text-xs">* I piatti e i prezzi sono indicativi e possono variare</p>
+      </div>
+    </div>
+
+    <!-- Right: Menu Items -->
+    <div class="md:col-span-8 flex flex-col gap-3 sm:gap-4">
+      <!-- Primi -->
+      <div data-animate class="bento-card bg-white rounded-bento-lg p-6 sm:p-8 border border-cream-dark/80">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-8 h-8 rounded-lg bg-rosso-50 flex items-center justify-center">
+            <svg class="w-4 h-4 text-rosso-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-carbone">Primi Piatti</h3>
+        </div>
+        <div class="space-y-3">
+          {menuItems.primi.map((item, i) => (
+            <>
+              {i > 0 && <div class="border-t border-cream-dark/50"></div>}
+              <div class="flex items-baseline justify-between gap-3">
+                <div class="flex-1">
+                  <p class="text-sm font-medium text-carbone">
+                    {item.nome}
+                    {item.note && <span class="text-[10px] text-rosso-500 font-bold"> ({item.note})</span>}
+                  </p>
+                  <p class="text-xs text-carbone/55 mt-0.5">{item.desc}</p>
+                </div>
+                <span class="text-sm font-semibold text-verde-500 whitespace-nowrap">&euro; {item.prezzo}</span>
+              </div>
+            </>
+          ))}
+        </div>
+      </div>
+
+      <!-- Secondi -->
+      <div data-animate class="bento-card bg-white rounded-bento-lg p-6 sm:p-8 border border-cream-dark/80">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-8 h-8 rounded-lg bg-verde-50 flex items-center justify-center">
+            <svg class="w-4 h-4 text-verde-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-carbone">Secondi & Contorni</h3>
+        </div>
+        <div class="space-y-3">
+          {menuItems.secondi.map((item, i) => (
+            <>
+              {i > 0 && <div class="border-t border-cream-dark/50"></div>}
+              <div class="flex items-baseline justify-between gap-3">
+                <div class="flex-1">
+                  <p class="text-sm font-medium text-carbone">{item.nome}</p>
+                  <p class="text-xs text-carbone/55 mt-0.5">{item.desc}</p>
+                </div>
+                <span class="text-sm font-semibold text-verde-500 whitespace-nowrap">&euro; {item.prezzo}</span>
+              </div>
+            </>
+          ))}
+        </div>
+      </div>
+
+      <!-- Rosticceria -->
+      <div data-animate class="bento-card bg-cream-dark rounded-bento-lg p-6 sm:p-8 border border-cream-dark">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-8 h-8 rounded-lg bg-oro/20 flex items-center justify-center">
+            <svg class="w-4 h-4 text-oro" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+          </div>
+          <h3 class="font-serif text-xl text-carbone">Rosticceria</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {menuItems.rosticceria.map((item) => (
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="text-sm font-medium text-carbone">{item.nome}</p>
+              <span class="text-sm font-semibold text-verde-500">&euro; {item.prezzo}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+---
+import { timeline } from '../data/site';
+---
+
+<section id="chi-siamo" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
+    <!-- Story Card -->
+    <div data-animate class="md:col-span-8 bento-card bg-white rounded-bento-lg p-8 sm:p-10 lg:p-12 border border-cream-dark/80">
+      <span class="inline-block text-xs font-semibold tracking-widest uppercase text-verde-500 bg-verde-50 px-4 py-1.5 rounded-full mb-6">La Nostra Storia</span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-carbone mb-6 leading-tight">Tre generazioni di<br />passione siciliana</h2>
+      <div class="space-y-4 text-carbone/60 leading-relaxed">
+        <p>Nel 1970, nel cuore del quartiere Villagrazia a Palermo, nasceva un piccolo laboratorio di carni con un grande sogno: portare sulla tavola dei palermitani solo il meglio. Da allora, la famiglia Greco non ha mai smesso di selezionare, lavorare e servire con la stessa dedizione.</p>
+        <p>Oggi, alla terza generazione, stiamo rinnovando il nostro negozio per offrirvi un'esperienza ancora migliore. Il nuovo reparto gastronomia porter&agrave; in tavola i sapori della tradizione siciliana, preparati ogni giorno con ingredienti freschi e ricette di famiglia.</p>
+      </div>
+    </div>
+
+    <!-- Timeline Cards -->
+    <div class="md:col-span-4 flex flex-col gap-3 sm:gap-4">
+      {timeline.map((item) => {
+        const isRosso = item.style === 'rosso';
+        const isSalvia = item.style === 'salvia';
+        const isCream = item.style === 'cream';
+
+        return (
+          <div
+            data-animate
+            class:list={[
+              'bento-card rounded-bento-lg p-6 text-center flex-1 flex flex-col items-center justify-center relative overflow-hidden',
+              isCream && 'bg-cream-dark border border-cream-dark',
+            ]}
+            style={
+              isSalvia ? 'background: linear-gradient(145deg, #3F4D34 0%, #556647 100%);'
+              : isRosso ? 'background: linear-gradient(135deg, #B7302A 0%, #D04439 100%);'
+              : undefined
+            }
+          >
+            {isRosso && <span class="absolute top-3 right-3 w-2 h-2 bg-white rounded-full animate-pulse"></span>}
+            <span class:list={[
+              'font-serif text-5xl mb-2',
+              isCream ? 'text-verde-500' : 'text-white',
+            ]}>{item.anno}</span>
+            <span class:list={[
+              'text-sm font-medium',
+              isCream ? 'text-carbone/60' : (isSalvia ? 'text-white/70' : 'text-white/80'),
+            ]}>{item.titolo}</span>
+            <p class:list={[
+              'text-xs mt-2 max-w-[160px]',
+              isCream ? 'text-carbone/55' : 'text-white/60',
+            ]}>{item.desc}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

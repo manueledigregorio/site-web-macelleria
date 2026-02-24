@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="oroLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#C8A96E;stop-opacity:0"/>
+      <stop offset="30%" style="stop-color:#C8A96E;stop-opacity:1"/>
+      <stop offset="70%" style="stop-color:#C8A96E;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#C8A96E;stop-opacity:0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- D iniziale grande decorata -->
+  <text x="200" y="200" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="180" fill="#1B5E20" font-weight="bold" font-style="italic" opacity="0.08">D</text>
+
+  <!-- "Di Gregorio" principale -->
+  <text x="200" y="210" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="60" fill="#14532D" font-style="italic">Di Gregorio</text>
+
+  <!-- Linea oro -->
+  <rect x="50" y="230" width="300" height="2" rx="1" fill="url(#oroLine)"/>
+
+  <!-- MACELLERIA in tracking largo -->
+  <text x="200" y="268" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#556647" letter-spacing="12" font-weight="normal">MACELLERIA</text>
+
+  <!-- Linea decorativa sottile -->
+  <rect x="120" y="285" width="160" height="0.5" fill="#C8A96E" opacity="0.5"/>
+
+  <!-- Dal 1970 · Palermo -->
+  <text x="200" y="315" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#A8873F" letter-spacing="4">DAL 1970 · PALERMO</text>
+
+  <!-- Versione compatta: D in box -->
+  <g transform="translate(155, 360)">
+    <rect x="0" y="0" width="90" height="90" rx="15" fill="#14532D"/>
+    <rect x="4" y="4" width="82" height="82" rx="12" fill="none" stroke="#C8A96E" stroke-width="0.8" opacity="0.4"/>
+    <text x="45" y="65" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="white" font-style="italic" font-weight="bold">D</text>
+  </g>
+
+  <!-- Label versione compatta -->
+  <text x="200" y="475" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#999" letter-spacing="2">VERSIONE COMPATTA</text>
+</svg>
